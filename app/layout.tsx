@@ -4,7 +4,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { positioning } from "@/content/site";
-import { siteUrl } from "@/lib/config/site";
+import { serviceConfig, siteUrl } from "@/lib/config/site";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { StatusBanner } from "@/components/layout/StatusBanner";
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
-        <Analytics />
+        {serviceConfig.webAnalyticsEnabled ? <Analytics /> : null}
       </body>
     </html>
   );

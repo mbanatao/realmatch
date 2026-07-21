@@ -9,7 +9,11 @@ const securityHeaders = [
       "img-src 'self' data: https:",
       "font-src 'self' data: https:",
       "style-src 'self' 'unsafe-inline'",
-      "script-src 'self'",
+      // Next.js emits inline bootstrap data for App Router hydration. Without
+      // either a per-request nonce or this allowance, client controls render
+      // but never become interactive. The site remains statically cacheable;
+      // moving to a nonce-based policy would force dynamic rendering.
+      "script-src 'self' 'unsafe-inline'",
       "connect-src 'self' https://*.supabase.co https://api-m.sandbox.paypal.com https://api-m.paypal.com",
       "object-src 'none'",
       "upgrade-insecure-requests"

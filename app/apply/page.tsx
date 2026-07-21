@@ -4,7 +4,8 @@ import { serviceConfig } from "@/lib/config/site";
 
 export const metadata: Metadata = {
   title: "Apply privately",
-  description: "A private application flow with no public profile and no sharing without approval."
+  description: "A private application flow with no public profile and no sharing without approval.",
+  robots: serviceConfig.status === "preview" ? { index: false, follow: true } : undefined
 };
 
 export default function ApplyPage() {

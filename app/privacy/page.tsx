@@ -3,7 +3,8 @@ import { serviceConfig } from "@/lib/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
-  description: "Draft privacy notice for the planned Real Match service."
+  description: "Draft privacy notice for the planned Real Match service.",
+  robots: serviceConfig.status === "preview" ? { index: false, follow: true } : undefined
 };
 
 export default function PrivacyPage() {
@@ -26,7 +27,9 @@ export default function PrivacyPage() {
       <h2>Consent</h2>
       <p>Service communication and marketing communication are consented to separately. Marketing consent is optional, never bundled, and can be withdrawn at any time.</p>
       <h2>Cookies and analytics</h2>
-      <p>This public preview sets no analytics or tracking scripts. A configured staff-only sign-in uses an essential, short-lived session cookie; if privacy-respecting analytics are added later, this notice will be updated first and consent handled appropriately.</p>
+      <p>{serviceConfig.webAnalyticsEnabled
+        ? `${serviceConfig.webAnalyticsProvider} is enabled on public pages to measure aggregate visits and performance. It does not use cookies, and Real Match does not send names, contact details, or application answers to analytics. A configured staff-only sign-in uses an essential, short-lived session cookie.`
+        : "This public preview does not run analytics. A configured staff-only sign-in uses an essential, short-lived session cookie."}</p>
       <h2>Current implementation scope</h2>
       <p>{isOperating
         ? "The live data handling described above must remain aligned with the configured service status and operational safeguards."

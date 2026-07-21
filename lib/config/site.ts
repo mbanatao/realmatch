@@ -30,6 +30,10 @@ export const serviceConfig = {
   /** Optional service, offered only after mutual interest. */
   conciergeFee: 600,
 
+  /** Cookieless, aggregate traffic measurement. Never receives form answers. */
+  webAnalyticsEnabled: true,
+  webAnalyticsProvider: "Vercel Web Analytics",
+
   /**
    * Capability flags. Set to true only when the capability is genuinely
    * implemented, tested, and operationally staffed. See
