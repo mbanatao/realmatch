@@ -1398,3 +1398,240 @@ p:last-child {
   max-width: 100ch;
 }
 
+.footer-meta {
+  margin-top: 20px;
+  color: var(--faint);
+  font-size: var(--text-legal);
+}
+
+@media (max-width: 880px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Page hero (interior pages)                                          */
+/* ------------------------------------------------------------------ */
+
+.page-hero {
+  padding: 72px 0 56px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.page-hero .lede {
+  margin-top: 20px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Legal pages                                                         */
+/* ------------------------------------------------------------------ */
+
+.legal-warning {
+  border: 1px solid var(--notice-line);
+  background: var(--notice-bg);
+  color: var(--notice-ink);
+  padding: 14px 18px;
+  border-radius: 4px;
+  font-size: var(--text-small);
+  margin: 26px 0 34px;
+  max-width: 66ch;
+}
+
+/* ------------------------------------------------------------------ */
+/* Admin console (internal)                                            */
+/* ------------------------------------------------------------------ */
+
+.admin-page {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 26px;
+}
+
+.admin-sidebar,
+.admin-content {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 24px;
+}
+
+.admin-sidebar {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-sidebar h2 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.admin-sidebar a {
+  color: var(--ink-soft);
+  padding: 8px 10px;
+  font-size: var(--text-small);
+  border-radius: 4px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-sidebar a:hover {
+  background: var(--oxblood-wash);
+  color: var(--oxblood);
+}
+
+.admin-content h1 {
+  font-size: 1.8rem;
+}
+
+.admin-warning {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--notice-line);
+  background: var(--notice-bg);
+  color: var(--notice-ink);
+  padding: 14px 16px;
+  border-radius: 4px;
+  margin: 18px 0 24px;
+  font-size: var(--text-small);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 20px;
+}
+
+.card .price {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  display: block;
+  margin-top: 6px;
+}
+
+.scope-note {
+  color: var(--muted);
+  font-size: var(--text-small);
+  margin-top: 24px;
+  max-width: 70ch;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  white-space: nowrap;
+  font-size: var(--text-small);
+}
+
+td {
+  color: var(--ink-soft);
+}
+
+th {
+  color: var(--brass);
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 760px) {
+  .admin-page {
+    display: block;
+  }
+
+  .admin-sidebar {
+    margin-bottom: 20px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .hero {
+    padding: 56px 0 64px;
+  }
+
+  .form-shell,
+  .application-form,
+  .confirmation-panel {
+    padding: 30px 22px;
+  }
+
+  .form-grid.two-column,
+  .review-section dl {
+    grid-template-columns: 1fr;
+  }
+
+  .application-form .form-progress {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+  }
+
+  .form-actions .button {
+    flex: 1;
+  }
+
+  .review-section {
+    padding: 20px 18px;
+  }
+
+  .compare-col,
+  .membership-card,
+  .concierge-card,
+  .profile-sheet {
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions > span {
+    display: none;
+  }
+
+  .form-actions .button {
+    width: 100%;
+  }
+}
