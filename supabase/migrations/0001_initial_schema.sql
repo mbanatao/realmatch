@@ -454,7 +454,7 @@ begin
   safe_metadata := safe_metadata - array[
     'full_name', 'email', 'phone', 'why_now', 'values_statement', 'lifestyle',
     'interests', 'preferences', 'non_negotiables', 'profile_content', 'summary', 'outcome'
-  ]);
+  ];
 
   insert into audit_events (actor_staff_id, actor_label, action, target_table, target_id, metadata)
   values (
