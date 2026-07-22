@@ -7,6 +7,7 @@ import { Philosophy } from "@/components/marketing/Philosophy";
 import { ProcessSteps } from "@/components/marketing/ProcessSteps";
 import { DemonstrationProfileSection } from "@/components/profiles/DemonstrationProfile";
 import { PrivacyPillars } from "@/components/safety/PrivacyPillars";
+import { WaitlistSection } from "@/components/marketing/WaitlistSection";
 
 export default function HomePage() {
   return (
@@ -17,6 +18,7 @@ export default function HomePage() {
       <ProcessSteps />
       <DemonstrationProfileSection />
       <MembershipSection />
+      <WaitlistSection />
       <PrivacyPillars />
       <section className="section section-deep">
         <div className="wrap">

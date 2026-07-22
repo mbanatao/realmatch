@@ -43,6 +43,9 @@ Track these once analytics is added:
 - footer_terms_click
 - footer_privacy_click
 - contact_click
+- waitlist_view
+- waitlist_submit
+- waitlist_success
 
 ## Apply-flow events
 

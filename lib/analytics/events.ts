@@ -25,6 +25,11 @@ export const AnalyticsEvent = {
   FooterPrivacyClick: "footer_privacy_click",
   ContactClick: "contact_click",
 
+  // Waitlist (launch lead capture)
+  WaitlistView: "waitlist_view",
+  WaitlistSubmit: "waitlist_submit",
+  WaitlistSuccess: "waitlist_success",
+
   // Apply flow (non-PII intent only)
   ApplyFormView: "apply_form_view",
   ApplyStart: "apply_start",

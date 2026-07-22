@@ -9,6 +9,7 @@ import { siteUrl } from "@/lib/config/site";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { StatusBanner } from "@/components/layout/StatusBanner";
+import { MobileCta } from "@/components/layout/MobileCta";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <main id="main-content">{children}</main>
         <SiteFooter />
+        <MobileCta />
         <Analytics />
         <SpeedInsights />
       </body>

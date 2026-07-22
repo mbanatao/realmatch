@@ -27,6 +27,11 @@ export default function ApplyPage() {
               ? "This is not a public profile. Take your time; every step can be revisited before you submit."
               : "Applications are not open. This uses fictional, locked answers so you can review the flow without sharing personal information."}
           </p>
+          <ul className="hero-points" style={{ marginTop: 26 }}>
+            <li>Free to apply</li>
+            <li>Pay only if accepted</li>
+            <li>Nothing shared without your approval</li>
+          </ul>
         </div>
       </section>
       <section className="section">

@@ -1532,3 +1532,111 @@ tr:last-child td {
     gap: 4px;
   }
 }
+
+.field-optional {
+  color: var(--faint);
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------ */
+/* Waitlist (launch lead capture)                                      */
+/* ------------------------------------------------------------------ */
+
+.waitlist-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.waitlist-card {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--oxblood);
+  background: var(--panel);
+  padding: 34px 32px;
+}
+
+.waitlist-form {
+  display: grid;
+  gap: 18px;
+}
+
+.waitlist-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.waitlist-form .button.primary {
+  width: 100%;
+}
+
+.waitlist-note {
+  margin: 0;
+  color: var(--faint);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+
+.waitlist-done {
+  display: grid;
+  gap: 10px;
+}
+
+.waitlist-done-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.waitlist-done p {
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 880px) {
+  .waitlist-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 460px) {
+  .waitlist-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Sticky mobile call to action                                        */
+/* ------------------------------------------------------------------ */
+
+.mobile-cta {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .mobile-cta {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: rgba(250, 247, 241, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-cta .button {
+    width: 100%;
+  }
+
+  /* Reserve space so the fixed bar never covers footer content. */
+  body {
+    padding-bottom: 76px;
+  }
+}

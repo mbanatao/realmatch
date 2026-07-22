@@ -117,8 +117,11 @@ export function validateStep(step: number, draft: ApplicationDraft): FieldErrors
       errors.email = "Please enter a valid email address.";
     }
 
-    const phone = requireText(draft.phone, "Please enter a phone number.", 40);
-    if (phone) errors.phone = phone;
+    // Phone is optional — requiring it upfront is a well-known drop-off point,
+    // and email is enough to make first contact. Still length-capped.
+    if (draft.phone.trim().length > 40) {
+      errors.phone = "Please keep this under 40 characters.";
+    }
 
     const country = requireText(draft.country, "Please enter your country of residence.", 100);
     if (country) errors.country = country;
@@ -150,8 +153,11 @@ export function validateStep(step: number, draft: ApplicationDraft): FieldErrors
     if (values) errors.values = values;
     const lifestyle = requireText(draft.lifestyle, "Please describe your day-to-day life briefly.");
     if (lifestyle) errors.lifestyle = lifestyle;
-    const interests = requireText(draft.interests, "Please share a few interests.");
-    if (interests) errors.interests = interests;
+    // Interests are optional — nice for the matchmaker, but not worth losing an
+    // applicant over at this stage.
+    if (draft.interests.trim().length > 2000) {
+      errors.interests = "Please keep this under 2000 characters.";
+    }
   }
 
   if (step === 4) {
@@ -160,11 +166,10 @@ export function validateStep(step: number, draft: ApplicationDraft): FieldErrors
       "Please describe the kind of person you hope to meet."
     );
     if (preferences) errors.preferences = preferences;
-    const nonNegotiables = requireText(
-      draft.nonNegotiables,
-      "Please note anything that is essential for you. Writing “none” is fine."
-    );
-    if (nonNegotiables) errors.nonNegotiables = nonNegotiables;
+    // Non-negotiables are optional — the applicant may simply have none yet.
+    if (draft.nonNegotiables.trim().length > 2000) {
+      errors.nonNegotiables = "Please keep this under 2000 characters.";
+    }
   }
 
   if (step === 5) {

@@ -246,7 +246,7 @@ export function ApplicationForm() {
         <div className="form-grid two-column">
           <TextField label="Full name" name="fullName" value={draft.fullName} error={errors.fullName} autoComplete="name" onChange={(value) => set("fullName", value)} />
           <TextField label="Email" name="email" type="email" value={draft.email} error={errors.email} autoComplete="email" onChange={(value) => set("email", value)} />
-          <TextField label="Phone" name="phone" type="tel" value={draft.phone} error={errors.phone} autoComplete="tel" onChange={(value) => set("phone", value)} />
+          <TextField label="Phone (optional)" name="phone" type="tel" value={draft.phone} error={errors.phone} autoComplete="tel" onChange={(value) => set("phone", value)} />
           <TextField label="Age" name="age" type="number" value={draft.age} error={errors.age} autoComplete="off" onChange={(value) => set("age", value)} />
           <TextField label="Country of residence" name="country" value={draft.country} error={errors.country} autoComplete="country-name" onChange={(value) => set("country", value)} />
           <TextField label="City or region" name="city" value={draft.city} error={errors.city} autoComplete="address-level2" onChange={(value) => set("city", value)} />
@@ -265,14 +265,14 @@ export function ApplicationForm() {
         <div className="form-grid">
           <TextAreaField label="What values guide your life?" name="values" value={draft.values} error={errors.values} onChange={(value) => set("values", value)} />
           <TextAreaField label="Describe your day-to-day life" name="lifestyle" value={draft.lifestyle} error={errors.lifestyle} onChange={(value) => set("lifestyle", value)} />
-          <TextAreaField label="What interests and activities matter to you?" name="interests" value={draft.interests} error={errors.interests} onChange={(value) => set("interests", value)} />
+          <TextAreaField label="What interests and activities matter to you? (optional)" name="interests" value={draft.interests} error={errors.interests} onChange={(value) => set("interests", value)} />
         </div>
       ) : null}
 
       {step === 4 ? (
         <div className="form-grid">
           <TextAreaField label="Who do you hope to meet?" name="preferences" value={draft.preferences} error={errors.preferences} onChange={(value) => set("preferences", value)} />
-          <TextAreaField label="What are your non-negotiables?" name="nonNegotiables" value={draft.nonNegotiables} error={errors.nonNegotiables} onChange={(value) => set("nonNegotiables", value)} />
+          <TextAreaField label="What are your non-negotiables? (optional)" name="nonNegotiables" value={draft.nonNegotiables} error={errors.nonNegotiables} onChange={(value) => set("nonNegotiables", value)} />
         </div>
       ) : null}
 

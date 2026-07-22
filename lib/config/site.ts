@@ -37,6 +37,14 @@ export const serviceConfig = {
    */
   applicationsEnabled: false, // requires: backend intake, consent storage, review workflow
   paymentsEnabled: false, // requires: payment provider, webhooks, refund policy, legal review
+
+  /**
+   * Launch waitlist. Safe to run during preview: it makes no promises, only
+   * captures a name and email to notify people when applications open. The
+   * signup UI only appears when Supabase is actually configured (see
+   * hasRuntimeSettings), so it never renders a form that cannot store data.
+   */
+  waitlistEnabled: true,
   identityVerificationEnabled: false, // requires: approved verification provider integration
   conciergeEnabled: false, // requires: operational playbook and staff
 
@@ -63,7 +71,8 @@ export const consentVersions = {
   terms: "2026-07-preview-1",
   privacy: "2026-07-preview-1",
   conduct: "2026-07-preview-1",
-  marketing: "2026-07-preview-1"
+  marketing: "2026-07-preview-1",
+  waitlist: "2026-07-preview-1"
 } as const;
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
