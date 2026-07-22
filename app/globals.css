@@ -1357,6 +1357,7 @@ tr:last-child td {
   }
 
   .form-shell,
+  .application-form,
   .confirmation-panel {
     padding: 30px 22px;
   }
@@ -1366,5 +1367,168 @@ tr:last-child td {
   .concierge-card,
   .profile-sheet {
     padding: 28px 22px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Application form (the client journey)                               */
+/* ------------------------------------------------------------------ */
+
+.application-form {
+  max-width: 720px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--oxblood);
+  background: var(--panel);
+  padding: 44px 42px;
+}
+
+/* Step counter + progress bar */
+.form-progress > span:first-child {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--oxblood);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.form-step-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.form-step-desc {
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.65;
+  max-width: 52ch;
+  margin: 0 0 28px;
+}
+
+/* Field layout */
+.form-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.form-grid.two-column {
+  grid-template-columns: 1fr 1fr;
+}
+
+.field > span {
+  font-weight: 600;
+  font-size: var(--text-small);
+  color: var(--ink);
+}
+
+/* Consent checkboxes */
+.consent-list {
+  display: grid;
+  gap: 18px;
+}
+
+.checkbox-field label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.checkbox-field input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--oxblood);
+}
+
+.checkbox-field a {
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Review step */
+.review-list {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.review-list > div {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
+  padding: 14px 18px;
+}
+
+.review-list > div + div {
+  border-top: 1px solid var(--line-soft);
+}
+
+.review-list dt {
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0;
+}
+
+.review-list dd {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* Actions + reassurance */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.form-reassure {
+  margin: 20px 0 0;
+  color: var(--faint);
+  font-size: var(--text-caption);
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .form-grid.two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .review-list > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }

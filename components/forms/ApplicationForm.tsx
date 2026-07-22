@@ -11,6 +11,8 @@ import {
   timelineLabels,
   validateStep
 } from "@/lib/validation/application";
+import { trackEvent } from "@/lib/analytics/track";
+import { AnalyticsEvent } from "@/lib/analytics/events";
 import { serviceConfig } from "@/lib/config/site";
 
 const STEP_TITLES = [
@@ -20,6 +22,19 @@ const STEP_TITLES = [
   "Preferences and non-negotiables",
   "Privacy, terms, and consent",
   "Review and submit"
+];
+
+// Short, reassuring context under each step title. Keeps a first-time,
+// non-technical applicant calm and moving — it explains *why* each step is
+// asked and reinforces that nothing is public and nothing is shared without
+// their approval. No promises, no pressure (see AGENTS.md copy standard).
+const STEP_DESCRIPTIONS = [
+  "Just so a real person can reach you. Your details are never shown publicly and never shared with anyone without your approval.",
+  "Tell us what you are genuinely looking for. This is read by a person — not scored by an algorithm.",
+  "The things a form usually misses. The more honest you are here, the better any introduction can be.",
+  "What matters to you, and what does not work. You will never be pushed toward someone who is not right for you.",
+  "A few short confirmations. Applying is free, and nothing happens without your say-so.",
+  "Check everything over. You can go back and change any answer before you submit — take your time."
 ];
 
 const FIELD_LABELS: Partial<Record<keyof ApplicationDraft, string>> = {
@@ -59,6 +74,7 @@ export function ApplicationForm() {
   const summaryRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
   const idempotencyKeyRef = useRef<string | null>(null);
+  const startedRef = useRef(false);
 
   const totalSteps = STEP_TITLES.length;
 
@@ -94,6 +110,12 @@ export function ApplicationForm() {
     }
   }, [acceptsApplications, draft, submitted]);
 
+  useEffect(() => {
+    if (submitted) {
+      trackEvent(AnalyticsEvent.ApplyPreviewConfirmationView, { operating: acceptsApplications });
+    }
+  }, [submitted, acceptsApplications]);
+
   function set<K extends keyof ApplicationDraft>(key: K, value: ApplicationDraft[K]) {
     setDraft((current) => ({ ...current, [key]: value }));
     setErrors((current) => {
@@ -118,7 +140,13 @@ export function ApplicationForm() {
       return;
     }
     setErrors({});
-    setStep((current) => Math.min(current + 1, totalSteps));
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent(AnalyticsEvent.ApplyStart, { operating: acceptsApplications });
+    }
+    const nextStep = Math.min(step + 1, totalSteps);
+    trackEvent(AnalyticsEvent.ApplyStepAdvance, { step: nextStep });
+    setStep(nextStep);
   }
 
   function goBack() {
@@ -132,6 +160,7 @@ export function ApplicationForm() {
       goNext();
       return;
     }
+    trackEvent(AnalyticsEvent.ApplySubmitPreview, { operating: acceptsApplications });
     if (!acceptsApplications) {
       setSubmitted(true);
       return;
@@ -208,6 +237,7 @@ export function ApplicationForm() {
       <p ref={headingRef} className="form-step-title" tabIndex={-1}>
         {STEP_TITLES[step - 1]}
       </p>
+      <p className="form-step-desc">{STEP_DESCRIPTIONS[step - 1]}</p>
 
       <ErrorSummary errors={errors} summaryRef={summaryRef} onSelect={focusField} />
       {submissionError ? <p className="field-error" role="alert">{submissionError}</p> : null}
@@ -275,6 +305,13 @@ export function ApplicationForm() {
                 : "Complete preview"}
         </button>
       </div>
+
+      {step < totalSteps ? (
+        <p className="form-reassure">
+          Applying is free. Your progress is saved as you go, and nothing is shared with
+          anyone until you approve it.
+        </p>
+      ) : null}
     </form>
   );
 }
