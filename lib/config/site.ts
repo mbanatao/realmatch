@@ -70,8 +70,8 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:300
 
 export const statusBannerCopy: Record<ServiceStatus, string | null> = {
   preview:
-    "Private preview — Real Match is not yet accepting applications or payments. Nothing you enter on this site is saved or transmitted.",
+    "Private preview — we're not open for applications just yet. Look around; nothing you enter here is saved or sent.",
   pilot:
-    "Pilot programme — Real Match is operating with a limited first group of members.",
+    "Private matchmaking — now welcoming a first group of members by personal application.",
   live: null
 };

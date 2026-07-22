@@ -8,11 +8,11 @@ export const positioning =
 
 export const hero = {
   eyebrow: "Private matchmaking",
-  headline: "Meet someone selected with intention.",
-  body: "Private, human-led introductions for adults who are serious about building something real — without public profiles, endless swiping, or pressure.",
+  headline: "Real introductions, chosen by a person — not an app.",
+  body: "Real Match is private, human-led matchmaking for adults who are serious about a real relationship — without the endless swiping, the public profile, or the games. You tell one person what matters to you. They do the looking, and introduce you only when the interest is mutual.",
   primaryCta: "Begin private application",
   secondaryCta: "See how it works",
-  trustPoints: ["Private profiles", "Mutual approval", "Human review"]
+  trustPoints: ["No public profile", "Reviewed by a person", "Mutual approval before contact"]
 };
 
 export const comparison = {
