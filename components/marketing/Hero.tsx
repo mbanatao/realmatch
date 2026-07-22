@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { hero } from "@/content/site";
 import { ImageSlot } from "@/components/marketing/ImageSlot";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { AnalyticsEvent } from "@/lib/analytics/events";
 import { serviceConfig } from "@/lib/config/site";
 
 export function Hero() {
@@ -16,12 +17,21 @@ export function Hero() {
           <h1>{hero.headline}</h1>
           <p className="lede">{hero.body}</p>
           <div className="hero-actions">
-            <Link className="button primary" href="/apply">
+            <TrackedLink
+              className="button primary"
+              href="/apply"
+              event={AnalyticsEvent.HeroPrimaryCtaClick}
+              eventProps={{ operating: isOperating }}
+            >
               {isOperating ? hero.primaryCta : "View application preview"}
-            </Link>
-            <Link className="button secondary" href="/how-it-works">
+            </TrackedLink>
+            <TrackedLink
+              className="button secondary"
+              href="/how-it-works"
+              event={AnalyticsEvent.HeroSecondaryCtaClick}
+            >
               {hero.secondaryCta}
-            </Link>
+            </TrackedLink>
           </div>
           <ul className="hero-points">
             {points.map((point) => (

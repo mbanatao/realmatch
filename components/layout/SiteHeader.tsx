@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MouseEventHandler, useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics/track";
+import { AnalyticsEvent } from "@/lib/analytics/events";
 import { serviceConfig } from "@/lib/config/site";
 
 const navItems = [
@@ -93,7 +95,11 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link className="button primary small" href="/apply">
+          <Link
+            className="button primary small"
+            href="/apply"
+            onClick={() => trackEvent(AnalyticsEvent.HeaderApplyClick, { location: "header" })}
+          >
             {applicationLabel}
           </Link>
         </nav>
@@ -142,7 +148,10 @@ export function SiteHeader() {
             <Link
               className="button primary drawer-cta"
               href="/apply"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                trackEvent(AnalyticsEvent.HeaderApplyClick, { location: "mobile_drawer" });
+                setOpen(false);
+              }}
             >
               {applicationLabel}
             </Link>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
+import { TrackView } from "@/components/analytics/TrackView";
+import { AnalyticsEvent } from "@/lib/analytics/events";
 import { serviceConfig } from "@/lib/config/site";
 
 export const metadata: Metadata = {
@@ -12,6 +14,10 @@ export default function ApplyPage() {
 
   return (
     <>
+      <TrackView
+        event={AnalyticsEvent.ApplyFormView}
+        eventProps={{ operating: isOpen }}
+      />
       <section className="page-hero">
         <div className="wrap">
           <p className="eyebrow">{isOpen ? "Application" : "Application preview"}</p>

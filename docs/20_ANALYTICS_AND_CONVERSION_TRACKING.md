@@ -191,10 +191,28 @@ Do not test copy that implies:
 
 ## Implementation order
 
-1. Add Vercel Analytics.
-2. Add Vercel Speed Insights.
-3. Add event constants.
-4. Add CTA click events.
-5. Add non-PII apply flow events.
+1. Add Vercel Analytics. — **done** (`app/layout.tsx`)
+2. Add Vercel Speed Insights. — **done** (`app/layout.tsx`)
+3. Add event constants. — **done** (`lib/analytics/events.ts`)
+4. Add CTA click events. — **done** (hero, header, membership CTAs via
+   `components/analytics/TrackedLink`)
+5. Add non-PII apply flow events. — **partial**: `apply_form_view` fires on the
+   apply page (`components/analytics/TrackView`). Remaining step/submit events
+   should be wired inside `ApplicationForm` when intake is enabled.
 6. Add PostHog only after privacy review.
 7. Add backend event tracking only after secure intake exists.
+
+## How events are wired
+
+- `lib/analytics/events.ts` — the canonical, typed list of event names. The
+  property type only allows string/number/boolean, so PII cannot be attached
+  by construction.
+- `lib/analytics/track.ts` — a `trackEvent` wrapper over Vercel Analytics that
+  never throws, so measurement can never break a user action.
+- `components/analytics/TrackedLink.tsx` — a next/link replacement that reports
+  a named event on click.
+- `components/analytics/TrackView.tsx` — reports a named event once when a view
+  is reached (used for `apply_form_view`).
+
+Page views are captured automatically by Vercel Analytics; the events above add
+the click and step funnel on top of that.

@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { membership } from "@/content/site";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { AnalyticsEvent } from "@/lib/analytics/events";
 import { serviceConfig } from "@/lib/config/site";
 
 export function MembershipSection() {
@@ -46,9 +47,14 @@ export function MembershipSection() {
                   : " Payments are not yet being processed, and the application page is a fictional preview."}
             </p>
             <div style={{ marginTop: 28 }}>
-              <Link className="button primary" href="/apply">
+              <TrackedLink
+                className="button primary"
+                href="/apply"
+                event={AnalyticsEvent.MembershipApplyClick}
+                eventProps={{ location: "membership_section" }}
+              >
                 Begin private application
-              </Link>
+              </TrackedLink>
             </div>
           </div>
 
