@@ -75,7 +75,24 @@ export const consentVersions = {
   waitlist: "2026-07-preview-1"
 } as const;
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/**
+ * Canonical site URL, used for metadataBase, Open Graph, robots, and sitemap.
+ * Prefer an explicit NEXT_PUBLIC_SITE_URL (set this to your real domain). On
+ * Vercel, fall back to the project's production domain so canonical/sitemap
+ * URLs are never left pointing at localhost. Only then fall back to localhost
+ * for local development.
+ */
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/$/, "");
+
+  const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProduction) return `https://${vercelProduction.replace(/\/$/, "")}`;
+
+  return "http://localhost:3000";
+}
+
+export const siteUrl = resolveSiteUrl();
 
 export const statusBannerCopy: Record<ServiceStatus, string | null> = {
   preview:

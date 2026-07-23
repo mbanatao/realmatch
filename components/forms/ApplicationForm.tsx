@@ -215,12 +215,25 @@ export function ApplicationForm() {
               saved or sent anywhere</strong> — the form is a demonstration of the real
               application experience.
             </p>
-            <p>When applications open, this page will say so clearly before asking for personal information.</p>
+            <p>
+              Want to be first when applications open? Add your name to the launch list —
+              it takes a few seconds and we will email you the moment we are ready.
+            </p>
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", margin: "8px 0 20px" }}>
+              <Link className="button primary" href="/#waitlist">
+                Get early access
+              </Link>
+              <Link className="button secondary" href="/">
+                Return home
+              </Link>
+            </div>
           </>
         )}
-        <Link className="text-link" href="/">
-          Return home
-        </Link>
+        {acceptsApplications ? (
+          <Link className="text-link" href="/">
+            Return home
+          </Link>
+        ) : null}
       </section>
     );
   }
