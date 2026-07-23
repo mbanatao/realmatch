@@ -10,10 +10,23 @@ function nonEmpty(value: string | undefined) {
   return Boolean(value && value.trim().length > 0);
 }
 
+/**
+ * The browser-safe Supabase key. The official Supabase→Vercel integration
+ * publishes this as NEXT_PUBLIC_SUPABASE_ANON_KEY, while newer setups and this
+ * repo's .env.example use NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Both are the
+ * same client-level key, so we accept either — preferring the publishable name.
+ */
+export function getSupabasePublishableKeyRaw(): string | undefined {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+}
+
 export function hasRuntimeSettings(setting: RequiredRuntimeSetting) {
   const supabase =
     nonEmpty(process.env.NEXT_PUBLIC_SUPABASE_URL) &&
-    nonEmpty(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) &&
+    nonEmpty(getSupabasePublishableKeyRaw()) &&
     nonEmpty(process.env.SUPABASE_SERVICE_ROLE_KEY);
   const applicationIntake =
     supabase &&
@@ -44,10 +57,13 @@ export function getSupabaseUrl() {
 }
 
 export function getSupabasePublishableKey() {
-  if (!nonEmpty(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)) {
-    throw new Error("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is not configured.");
+  const key = getSupabasePublishableKeyRaw();
+  if (!nonEmpty(key)) {
+    throw new Error(
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or NEXT_PUBLIC_SUPABASE_ANON_KEY) is not configured."
+    );
   }
-  return process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
+  return key!;
 }
 
 export function getSupabaseServiceRoleKey() {
